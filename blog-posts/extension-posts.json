@@ -1,0 +1,12 @@
+{
+    "posts": [
+        {
+            "target": "home",
+            "url": "https://mrbrdeveloper.github.io/chrome-extension-medium/blog-posts/default-home.html"
+        },
+        {
+            "target": "blog",
+            "url": "https://mrbrdeveloper.github.io/chrome-extension-medium/blog-posts/importer-extension-20261207/importer-extension.html"
+        }
+    ]
+}
