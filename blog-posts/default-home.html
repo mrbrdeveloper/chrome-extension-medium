@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extension Home Background — Watercolor Paper + SVG Motif</title>
+    <style>
+        :root {
+            --mrbr-bg-paper-base: #f5efe2;
+            --mrbr-bg-paper-center: #faf6ec;
+            --mrbr-bg-sage-wash: rgba(125, 150, 118, 0.16);
+            --mrbr-bg-teal-wash: rgba(78, 142, 144, 0.14);
+            --mrbr-bg-ochre-wash: rgba(186, 145, 82, 0.12);
+            --mrbr-bg-motif-opacity: 0.88;
+
+            --mrbr-ink-primary: #2b2722;
+            --mrbr-ink-muted: #5b5349;
+            --mrbr-accent-teal: #2d6f72;
+            --mrbr-border-soft: rgba(110, 92, 68, 0.2);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            background-color: var(--mrbr-bg-paper-base);
+            color: var(--mrbr-ink-primary);
+            /* font-family: Georgia, "Times New Roman", serif; */
+            line-height: 1.6;
+        }
+
+        /* Full-bleed non-interactive watercolor canvas */
+        .mrbr-ext-watercolor-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 85% 65% at 50% 34%, var(--mrbr-bg-paper-center) 0%, rgba(250, 246, 236, 0) 72%),
+                radial-gradient(ellipse 60% 55% at 10% 15%, var(--mrbr-bg-sage-wash) 0%, transparent 70%),
+                radial-gradient(ellipse 65% 55% at 92% 18%, var(--mrbr-bg-teal-wash) 0%, transparent 72%),
+                radial-gradient(ellipse 70% 50% at 18% 92%, var(--mrbr-bg-ochre-wash) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 88% 88%, var(--mrbr-bg-teal-wash) 0%, transparent 72%),
+                var(--mrbr-bg-paper-base);
+        }
+
+        /* Cold-press watercolor paper grain overlay */
+        .mrbr-ext-watercolor-grain {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.24;
+            mix-blend-mode: multiply;
+        }
+
+        /* Bottom-anchored story motif: scales cleanly across side panels & full tabs */
+        .mrbr-ext-watercolor-motif {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: clamp(220px, 46vh, 420px);
+            opacity: var(--mrbr-bg-motif-opacity);
+        }
+
+        /* Soft readability veil over the upper/center text zone */
+        .mrbr-ext-watercolor-veil {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(250, 246, 236, 0.42) 0%,
+                    rgba(250, 246, 236, 0.24) 55%,
+                    rgba(245, 239, 226, 0.08) 100%);
+        }
+
+        .mrbr-ext-shell {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 9rem;
+            /* font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; */
+        }
+
+        .mrbr-ext-card {
+            background: rgba(252, 249, 242, 0.72);
+            backdrop-filter: blur(2px);
+            border: 1px solid var(--mrbr-border-soft);
+            border-radius: 4px;
+            padding: 1.5rem;
+            
+            box-shadow: 0 2px 8px rgb(19 21 18 / 18%);
+        }
+
+        .mrbr-ext-shell h1 {
+            margin: 0 0 0.35rem;
+            /* font-family: Georgia, "Times New Roman", serif; */
+            font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .mrbr-ext-subtitle {
+            margin: 0 0 1.25rem;
+            color: var(--mrbr-ink-muted);
+            font-size: 0.98rem;
+        }
+
+        .mrbr-ext-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 1.25rem;
+        }
+
+        .mrbr-ext-link {
+            display: inline-block;
+            padding: 0.42rem 0.8rem;
+            border-radius: 3px;
+            border: 1px solid rgba(45, 111, 114, 0.28);
+            background: rgba(255, 253, 248, 0.85);
+            color: var(--mrbr-accent-teal);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .mrbr-ext-link:hover {
+            background: rgba(45, 111, 114, 0.08);
+        }
+
+        section span h1,
+        section span ol {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            & li {
+                font-size: 1.20rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mrbr-ext-watercolor-bg" aria-hidden="true">
+        <!-- Layer 1: Cold-press watercolor paper grain -->
+        <svg class="ext-watercolor-grain" xmlns="http://www.w3.org/2000/svg">
+            <filter id="ext-paper-texture" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" seed="11" result="noise" />
+                <feDiffuseLighting in="noise" lighting-color="#fffdf8" surfaceScale="1.35" result="lit">
+                    <feDistantLight azimuth="48" elevation="58" />
+                </feDiffuseLighting>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#ext-paper-texture)" />
+        </svg>
+
+        <!-- Layer 2: Subtle watercolor washes & clipboard-to-article flow motif -->
+        <svg class="ext-watercolor-motif" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax meet"
+            xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Soft organic pigment bleed for watercolor shapes -->
+                <filter id="wc-bleed" x="-8%" y="-8%" width="116%" height="116%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="4" result="warp" />
+                    <feDisplacementMap in="SourceGraphic" in2="warp" scale="4.5" xChannelSelector="R"
+                        yChannelSelector="G" result="displaced" />
+                    <feGaussianBlur in="displaced" stdDeviation="0.45" />
+                </filter>
+
+                <!-- Softer ambient wash blur -->
+                <filter id="wc-wash" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="16" />
+                </filter>
+
+                <!-- Subtle warm gold / ochre gradient for clipboard guide path -->
+                <linearGradient id="clipboard-path-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#b98a42" stop-opacity="0.08" />
+                    <stop offset="45%" stop-color="#c9963f" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#5d9491" stop-opacity="0.14" />
+                </linearGradient>
+
+                <!-- Soft frosted teal-and-gold wash for the tiny image tile -->
+                <linearGradient id="tile-glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#87cbc8" stop-opacity="0.58" />
+                    <stop offset="55%" stop-color="#539d9f" stop-opacity="0.48" />
+                    <stop offset="100%" stop-color="#d7ae5d" stop-opacity="0.46" />
+                </linearGradient>
+
+                <!-- Soft ivory wash for the clean article page -->
+                <linearGradient id="article-sheet-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fdfaf2" stop-opacity="0.86" />
+                    <stop offset="100%" stop-color="#f2ead9" stop-opacity="0.72" />
+                </linearGradient>
+            </defs>
+
+            <!-- Soft pigment pools behind the composition -->
+            <ellipse cx="220" cy="285" rx="190" ry="70" fill="#7d9676" opacity="0.14" filter="url(#wc-wash)" />
+            <ellipse cx="600" cy="245" rx="220" ry="62" fill="#c89b52" opacity="0.09" filter="url(#wc-wash)" />
+            <ellipse cx="955" cy="240" rx="195" ry="95" fill="#4f8f91" opacity="0.13" filter="url(#wc-wash)" />
+
+            <!-- Subtle botanical corner leaves (very low contrast) -->
+            <g fill="#6d8667" opacity="0.11" filter="url(#wc-bleed)">
+                <path d="M22,350 C42,308 82,292 108,304 C88,332 58,350 22,350 Z" />
+                <path d="M52,368 C78,334 116,326 140,342 C116,364 84,374 52,368 Z" />
+                <path d="M1176,348 C1150,308 1112,296 1086,310 C1108,336 1138,350 1176,348 Z" />
+            </g>
+
+            <!-- Left: Abstract paper document shapes + faint text lines -->
+            <g filter="url(#wc-bleed)">
+                <!-- Back sheet (HTML-like structured vellum) -->
+                <g transform="translate(132, 182) rotate(-7)">
+                    <rect x="0" y="0" width="128" height="156" rx="6" fill="#f9f4e8" fill-opacity="0.62"
+                        stroke="#8f7858" stroke-opacity="0.28" stroke-width="1.3" />
+                    <line x1="20" y1="28" x2="88" y2="28" stroke="#7d6b53" stroke-opacity="0.24" stroke-width="2.2"
+                        stroke-linecap="round" />
+                    <line x1="20" y1="44" x2="104" y2="44" stroke="#7d6b53" stroke-opacity="0.18" stroke-width="1.6"
+                        stroke-linecap="round" />
+                    <line x1="20" y1="58" x2="96" y2="58" stroke="#7d6b53" stroke-opacity="0.18" stroke-width="1.6"
+                        stroke-linecap="round" />
+                    <line x1="20" y1="72" x2="72" y2="72" stroke="#7d6b53" stroke-opacity="0.16" stroke-width="1.6"
+                        stroke-linecap="round" />
+                </g>
+
+                <!-- Front sheet (Markdown-like sage-tinted field note) -->
+                <g transform="translate(216, 198) rotate(3.5)">
+                    <rect x="0" y="0" width="132" height="152" rx="6" fill="#f3efe2" fill-opacity="0.72"
+                        stroke="#6c7d63" stroke-opacity="0.32" stroke-width="1.3" />
+                    <line x1="20" y1="30" x2="92" y2="30" stroke="#5d6f56" stroke-opacity="0.3" stroke-width="2.4"
+                        stroke-linecap="round" />
+                    <line x1="20" y1="48" x2="110" y2="48" stroke="#6d6454" stroke-opacity="0.2" stroke-width="1.6"
+                        stroke-linecap="round" />
+                    <line x1="20" y1="62" x2="104" y2="62" stroke="#6d6454" stroke-opacity="0.2" stroke-width="1.6"
+                        stroke-linecap="round" />
+                    <line x1="20" y1="76" x2="86" y2="76" stroke="#6d6454" stroke-opacity="0.18" stroke-width="1.6"
+                        stroke-linecap="round" />
+                    <!-- Faint image marker hint inside draft -->
+                    <rect x="20" y="92" width="44" height="26" rx="3" fill="#5e9c9b" fill-opacity="0.14"
+                        stroke="#4d8a8b" stroke-opacity="0.26" stroke-width="1.1" stroke-dasharray="3 3" />
+                    <line x1="20" y1="132" x2="100" y2="132" stroke="#6d6454" stroke-opacity="0.17" stroke-width="1.6"
+                        stroke-linecap="round" />
+                </g>
+            </g>
+
+            <!-- Center: Clipboard-like guide path + minimalist brass clip crest -->
+            <path d="M 358,244 C 460,224 510,174 598,174 C 686,174 745,184 824,180" fill="none"
+                stroke="url(#clipboard-path-grad)" stroke-width="22" stroke-linecap="round" />
+            <path d="M 358,244 C 460,224 510,174 598,174 C 686,174 745,184 824,180" fill="none" stroke="#9e783d"
+                stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="6 7" stroke-linecap="round" />
+
+            <!-- Minimalist brass clipboard clasp sitting gently on the path -->
+            <g transform="translate(576, 152)" opacity="0.46" filter="url(#wc-bleed)">
+                <rect x="0" y="10" width="44" height="24" rx="4" fill="#dfcb9f" stroke="#987035" stroke-width="1.3" />
+                <path d="M 13,10 C 13,2 31,2 31,10" fill="none" stroke="#987035" stroke-width="2" />
+                <circle cx="22" cy="7" r="2.2" fill="#987035" />
+            </g>
+
+            <!-- Faint abstract text lines drifting along the clipboard path -->
+            <g stroke="#7b6b54" stroke-linecap="round" opacity="0.24" filter="url(#wc-bleed)">
+                <line x1="428" y1="210" x2="474" y2="199" stroke-width="2" />
+                <line x1="442" y1="221" x2="482" y2="212" stroke-width="1.5" />
+                <line x1="672" y1="168" x2="726" y2="171" stroke-width="2" />
+                <line x1="684" y1="180" x2="736" y2="182" stroke-width="1.5" />
+            </g>
+
+            <!-- Right: Clean, soft-edged article page silhouette -->
+            <g transform="translate(838, 114)" filter="url(#wc-bleed)">
+                <rect x="4" y="6" width="218" height="242" rx="8" fill="#6f604b" fill-opacity="0.06" />
+                <rect x="0" y="0" width="218" height="242" rx="8" fill="url(#article-sheet-grad)" stroke="#857259"
+                    stroke-opacity="0.3" stroke-width="1.4" />
+
+                <!-- Faint title & opening lines on article page -->
+                <line x1="26" y1="30" x2="154" y2="30" stroke="#5d5244" stroke-opacity="0.26" stroke-width="3.2"
+                    stroke-linecap="round" />
+                <line x1="26" y1="45" x2="122" y2="45" stroke="#6f6456" stroke-opacity="0.18" stroke-width="1.8"
+                    stroke-linecap="round" />
+
+                <line x1="26" y1="70" x2="190" y2="70" stroke="#6f6456" stroke-opacity="0.2" stroke-width="1.8"
+                    stroke-linecap="round" />
+                <line x1="26" y1="84" x2="178" y2="84" stroke="#6f6456" stroke-opacity="0.18" stroke-width="1.8"
+                    stroke-linecap="round" />
+
+                <!-- Open space on the article page reserved for the separate image tile -->
+                <rect x="26" y="104" width="166" height="74" rx="5" fill="#e4efe9" fill-opacity="0.38" stroke="#4d8f8e"
+                    stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="5 4" />
+                <!-- Subtle golden corner ticks on the open slot -->
+                <path
+                    d="M26,114 L26,104 L36,104 M182,104 L192,104 L192,114 M26,168 L26,178 L36,178 M182,178 L192,178 L192,168"
+                    fill="none" stroke="#c39543" stroke-opacity="0.48" stroke-width="1.6" stroke-linecap="round" />
+
+                <!-- Faint closing paragraph lines -->
+                <line x1="26" y1="198" x2="188" y2="198" stroke="#6f6456" stroke-opacity="0.18" stroke-width="1.8"
+                    stroke-linecap="round" />
+                <line x1="26" y1="212" x2="164" y2="212" stroke="#6f6456" stroke-opacity="0.16" stroke-width="1.8"
+                    stroke-linecap="round" />
+            </g>
+
+            <!-- Separate parallel path for the tiny image tile -->
+            <path d="M 352,298 C 475,326 675,318 854,260" fill="none" stroke="#458d8e" stroke-opacity="0.32"
+                stroke-width="1.6" stroke-dasharray="4 6" stroke-linecap="round" />
+            <!-- Subtle arrowhead entering the open article slot -->
+            <path d="M 847,256 L 856,259 L 850,267" fill="none" stroke="#458d8e" stroke-opacity="0.38"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Tiny luminous frosted-teal & gold image tile traveling on its separate line -->
+            <g transform="translate(580, 286) rotate(-4)" filter="url(#wc-bleed)">
+                <!-- Soft halo -->
+                <rect x="-4" y="-4" width="54" height="40" rx="7" fill="#6ab9b7" opacity="0.16" />
+                <!-- Glass tile body -->
+                <rect x="0" y="0" width="46" height="32" rx="4.5" fill="url(#tile-glass-grad)" stroke="#b3883f"
+                    stroke-opacity="0.6" stroke-width="1.3" />
+                <!-- Minimal abstract horizon + arch brushstroke inside the tiny tile -->
+                <path d="M 6,24 Q 23,14 40,24" fill="none" stroke="#f7f1df" stroke-opacity="0.68" stroke-width="1.5"
+                    stroke-linecap="round" />
+                <circle cx="32" cy="11" r="3" fill="#f3d284" fill-opacity="0.72" />
+            </g>
+        </svg>
+
+        <!-- Layer 3: Gentle legibility veil -->
+        <div class="ext-watercolor-veil"></div>
+    </div>
+    <main class="mrbr-ext-shell">
+        <section class="mrbr-ext-card">
+            <h1>Medium Importer</h1>
+            <span style="text-align: left;">
+                <ol type="1">
+                    <li>Select File</li>
+                    <li>Select Image Folder</li>
+                    <li>Click Import</li>
+                    <li>Publish from Medium</li>
+                </ol>
+            </span>
+            <p class="mrbr-ext-subtitle">
+                Prepare Markdown and HTML drafts in their original format, inspect blocks cleanly, and carry local
+                images across
+                without guesswork.
+            </p>
+            <nav class="mrbr-ext-links" aria-label="Author links">
+                <a class="mrbr-ext-link" href="#medium">Medium</a>
+                <a class="mrbr-ext-link" href="#github">GitHub</a>
+                <a class="mrbr-ext-link" href="#x">X</a>
+            </nav>
+        </section>
+    </main>
+</body>
+
+</html>

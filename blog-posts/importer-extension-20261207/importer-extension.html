@@ -1,0 +1,272 @@
+<html class="mrbr-html">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        html,
+        body {
+            color: white;
+
+        }
+
+        .mrbr-blog-post-background-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.86)), url('./03-two-step-crossing.png');
+        }
+
+        .mrbr-blog-post-background-banner {
+            height: 100vh;
+
+        }
+
+        .mrbr-blog-post-overlay-text {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            padding: 16px;
+        }
+
+        .mrbr-quoteblock {
+            display: flex;
+            align-items: left;
+
+            & p {
+                margin-right: 4px;
+                flex: 1 0 120px
+            }
+
+            & {
+                blockquote {
+                    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+                    font-style: italic;
+                    margin-left: 3px;
+                }
+            }
+        }
+
+        span.mrbr-quote-below {
+            & blockquote {
+                font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+                font-style: italic;
+                margin-block-start: 0em;
+                margin-block-end: .5em;
+
+            }
+
+            & p {
+                text-align: left;
+                padding-bottom: 0px;
+                margin-bottom: 3px;
+            }
+            & .mrbr-small-p {
+                text-align: left;
+                font-size: 0.86em;
+                color: var(--mrbr-colour-light);
+            }
+        }
+
+
+
+
+        .mrbr-blog-post-overlay-text-content {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 8px;
+            scrollbar-color: var(--mrbr-colour-2-4) var(--mrbr-colour-1-2)
+        }
+    </style>
+    <link rel="stylesheet" href="./../styles/variables.css" />
+    <link rel="stylesheet" href="./../styles/blog-post.css" />
+    <link rel="stylesheet" href="./../styles/layout.css" />
+</head>
+
+<body class="mrbr-body">
+
+    <div class="mrbr-blog-post-background-banner">
+        <div class="mrbr-blog-post-overlay-text">
+            <div class="mrbr-blog-post-overlay-text-content">
+
+
+                <h1>If You Can Read This My Blog Post Importer Chrome Extension Works</h1>
+                <h2>Or: how I made my life harder to make my life easier</h2>
+                <span class="mrbr-quote-below">
+                    <p>Most often attributed to Bill Gates.</p>
+                    <blockquote>
+                        "I choose a lazy person to do a hard job. Because a lazy person will find an easy way to do it"
+                    </blockquote>
+                </span>
+                <span class="mrbr-quote-below">
+                    <p>This is more of:</p>
+                    <blockquote>"I Am Not Writing All That Tedius Stuff"</blockquote>
+                    <p class="mrbr-small-p">Thoughts go out to Ian Wattses everywhere for getting their own acronym.</p>
+                </span>
+                <p>It's not that I'm lazy, its just sometimes/ofttimes the polymath in me is pestering me with a
+                    thousand
+                    other
+                    things that it wants to get on with. In my heart, I know I need to finish what I'm doing. When your
+                    mind
+                    races,
+                    even when it should be idling, documentation is the last thing on your mind. But do it I will.
+                    Documenting is
+                    usually done in Markdown. It's simple, I don't need Word as don't want to use every crayon in the
+                    box,
+                    and
+                    GitHub likes it.</p>
+                <p>So... on to the tedious stuff... it's not you, it's me. Visualising things as a system, as I do,
+                    before
+                    developing discrete, linear processes means codifying my thoughts into a cogent discourse to explain
+                    my
+                    rationale. I've done it to write my code, now it's people's turn.</p>
+                <p>How do I make my life easier? A Chrome Extension that can bridge the gap between the information I
+                    have
+                    in its
+                    original format, use it to create the blog posts along with the images, and Medium's writing
+                    section.
+                    I've a few
+                    extra bits to add, like the key words to do, but it's a start.</p>
+                <p>I'm still working on cryptography and cyber security. With things becoming even more entertaining
+                    recently when
+                    reports of AI breaking encryption flooded through all media channels. It didn't, but why let facts
+                    get
+                    in the
+                    way of a good story. I'll be developing functionality into my own libraries related to further PQC
+                    recommendations. From which there will be more documentation and blog posts and I do not intend
+                    writing
+                    it in
+                    another format to satiate Medium's needs.</p>
+                <p><strong>tl;dr:</strong> The importer keeps Markdown and HTML in their original formats, normalizes
+                    both
+                    into
+                    Medium-oriented output, and offers rich text, plain text, and copyable blocks. In my paste test,
+                    Medium
+                    did not
+                    insert an image copied as part of the HTML, but it did accept an image copied separately. The
+                    extension
+                    therefore leaves an image marker in the text and lets me paste the image at that point. Medium still
+                    owns the
+                    upload and save.</p>
+                <h2>Keep the document itself intact</h2>
+                <p>The Document tab edits the file I opened. A <code>.md</code> file stays Markdown; an
+                    <code>.html</code>
+                    file
+                    stays HTML. The file extension selects the format, and switching between source and preview does not
+                    convert the
+                    document behind my back.
+                </p>
+                <p>That boundary matters because Markdown and HTML are useful in different ways, but a round trip
+                    between
+                    them can
+                    alter structure or formatting. I wanted to inspect the rendered result without quietly replacing the
+                    source with
+                    a different representation.</p>
+                <p>Markdown uses EasyMDE on the existing text area. HTML has an XML source view and an editable rendered
+                    preview.
+                    The HTML toolbar covers the kinds of formatting that make sense for a Medium draft: headings,
+                    emphasis,
+                    quotes,
+                    lists, code, links, images, tables, and dividers. Opening a new file asks before replacing the
+                    current
+                    contents.
+                </p>
+                <h2>One route from source to clipboard</h2>
+                <p>Markdown and HTML enter the same normalization pipeline. It produces rich HTML for copying, plain
+                    text as
+                    a
+                    fallback, ordered paragraph and image blocks, and warnings when an input needs attention.</p>
+                <p>The editor's source or preview choice does not change what the copy actions consume. That keeps the
+                    preview as an
+                    editing surface instead of letting it become a second, subtly different conversion engine. The
+                    Blocks
+                    tab
+                    presents the result in smaller pieces, with separate Paragraphs and Images sections, independent
+                    scrolling, and
+                    copy controls beside each item.</p>
+                <h2>Treat imported HTML as input</h2>
+                <p>HTML can preserve rich formatting. It can also carry elements and attributes that a preview should
+                    not
+                    render as
+                    active content. The extension sanitizes HTML before rendering it or accepting it back into the
+                    editable
+                    preview.
+                    The same boundary applies to imported content, pasted or dropped markup, toolbar insertions, and the
+                    normalization path.</p>
+                <p>The sanitizer keeps the formatting the workflow supports, removes active content and unapproved
+                    attributes, and
+                    limits URL schemes. This is a boundary around the extension's own rendering and conversion paths; it
+                    is
+                    not a
+                    claim that arbitrary HTML becomes safe everywhere after passing through the editor.</p>
+                <h2>A local path is not a portable image</h2>
+                <p>The image problem first looked like a broken preview. A document might refer to
+                    <code>images/diagram.png</code>,
+                    but the browser resolves that relative path from the extension page. There is no matching
+                    <code>images</code>
+                    folder at that <code>chrome-extension://</code> address.
+                </p>
+                <p>The extension can ask me to choose the directory containing the images, then resolve relative
+                    references
+                    through
+                    the File System Access API. Resolved images can appear in the preview. Missing ones get a
+                    placeholder.
+                    The
+                    selected directory is held for the current side-panel session; the extension does not remember the
+                    directory
+                    handle for a later session.</p>
+                <p>Then came the paste test. Copying an image inside the HTML did not insert it into Medium. Copying the
+                    image
+                    itself and pasting it did. Local paths and embedded data-image markup were not a dependable hand-off
+                    either.</p>
+                <p>So copying a document leaves a visible <code>[Image: filename]</code> marker where each local image
+                    belongs. I
+                    copy the resolved image as a PNG clipboard item and paste it at the matching marker. It is a
+                    deliberate
+                    two-step
+                    transfer, based on the behaviour I observed. Remote HTTP or HTTPS images may remain in the copied
+                    HTML;
+                    local
+                    files need this explicit hand-off.</p>
+                <h2>Let the side panel stay a side panel</h2>
+                <p>The available space is narrow, so the controls group and wrap, and the paragraph and image lists
+                    scroll
+                    independently. The divider between those sections can be moved with a pointer or keyboard. If an
+                    image
+                    lookup
+                    finishes after I have edited the document, a revision check prevents the older result from replacing
+                    the
+                    newer
+                    one.</p>
+                <p>These details are not glamorous. They are what stop a small utility from becoming a small obstacle.
+                </p>
+                <h2>The paste is still yours</h2>
+                <p>The extension can prepare content, copy it, and use a separate workflow to interact with the active
+                    Medium tab.
+                    It can report insertion or draft-save indicators it observes, but it cannot certify that Medium has
+                    finished
+                    uploading an image or saving a draft. There is no Medium publishing API in this workflow.</p>
+                <p>That is where the importer stops. It keeps the source legible, makes the output inspectable, and
+                    gives
+                    local
+                    images a transfer path that matches the paste test. Medium remains responsible for the draft.</p>
+                <p>I started with a formatting chore and found a systems boundary hiding inside it. A clipboard is not
+                    just
+                    a button
+                    that moves an article. It is a small contract between two applications, with limits that become
+                    visible
+                    the
+                    moment a file has to cross it. The useful tool is the one that makes those limits clear, then leaves
+                    the
+                    final
+                    decision in the writer's hands.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
