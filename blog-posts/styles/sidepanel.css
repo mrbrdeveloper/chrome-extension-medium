@@ -666,6 +666,7 @@ img.mrbr-block-body-image {
   margin-right: var(--mrbr-toolbar-group-spacing);
 }
 
-section[data-mrbr-tab-content="home"]>iframe {
+section[data-mrbr-tab-content="home"]>iframe,
+section[data-mrbr-tab-content="blog"]>iframe {
   height: 100%;
 }

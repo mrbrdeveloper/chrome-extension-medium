@@ -18,7 +18,7 @@ body.mrbr-body {
   background: var(--mrbr-background);
   color: var(--mrbr-text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.45;
 }
 
