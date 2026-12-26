@@ -1,0 +1,16 @@
+{
+    "posts": [
+        {
+            "target": "home",
+            "url": "/content/blog-posts/default-home.html"
+        },
+        {
+            "target": "blog",
+            "url": "/content/blog-posts/importer-extension-20261207/importer-extension.html"
+        },
+        {
+            "target": "info",
+            "url": "/content/blog-posts/info/info-page.html"
+        }
+    ]
+}

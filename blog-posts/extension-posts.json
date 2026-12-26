@@ -7,6 +7,10 @@
         {
             "target": "blog",
             "url": "https://mrbrdeveloper.github.io/chrome-extension-medium/blog-posts/importer-extension-20261207/importer-extension.html"
+        },
+        {
+            "target": "info",
+            "url": "https://mrbrdeveloper.github.io/chrome-extension-medium/blog-posts/info/info-page.html"
         }
     ]
 }
