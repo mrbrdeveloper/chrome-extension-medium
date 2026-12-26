@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Medium Importer Extension Information</title>
+    <link rel="stylesheet" href="../styles/default-home.css" />
+    <style>
+        h3,
+        h4 {
+            margin-bottom: .5rem;
+
+            &+p {
+                margin-top: 0.25rem;
+                margin-bottom: 0.25rem;
+            }
+        }
+
+        h4 {
+            margin-top:0px;
+        }
+
+        p {
+            padding-left: 1rem;
+        }
+
+        .mrbr-home-links-container nav {
+            & a {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+
+                & img {
+                    width: 1.5rem;
+                    height: 1.5rem;
+                    margin-right: 0.725em;
+                    vertical-align: middle;
+                }
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <main class="mrbr-ext-shell">
+
+        <div class="mrbr-ext-watercolor-bg" aria-hidden="true">
+            <!-- Layer 1: Cold-press watercolor paper grain -->
+            <img class="mrbr-ext-watercolor-grain" src="../images/watercolor-grain.svg" alt="" />
+
+            <!-- Layer 2: Subtle watercolor washes & clipboard-to-article flow motif -->
+            <img class="mrbr-ext-watercolor-motif" src="../images/watercolor-motif.svg" alt="" />
+
+            <!-- Layer 3: Gentle legibility veil -->
+            <div class="mrbr-ext-watercolor-veil"></div>
+        </div>
+
+        <section class="mrbr-ext-card">
+            <h1>Medium Importer</h1>
+            <p>Version 1.0.0</p>
+            <h3>About</h3>
+            <p>
+                The Medium Importer is a tool I designed, wrote and now use within my own workflow.
+                <br />
+                My local documents are created in Markdown. To save time this converts them to HTML and posts them
+                directly into Medium.
+            </p>
+            <h3>Status</h3>
+            <p>
+                As I continue to write posts to Medium I shall continue to develop the extension. If anyone else uses
+                this I can look at any suggestions for further development.
+            </p>
+            <h3>Privacy</h3>
+            <p>
+                This version does not perform data collection. Everything is processed locally. Remote files are
+                downloaded from GitHub pages to keep information in this extension up-to-date.
+            </p>
+            <h3>Known Limitations</h3>
+            <p>
+                The Blocks section allows you to veiw the structure of the document.
+                <br />
+                The Normalised HTML and Plain Text views can slow to render if the contain images as they are converted
+                base64 data.
+                This is required because local links cannot be posted into Medium, and performing this online would
+                require temporarily uploading them to an image host.
+                This keeps your images and data inside your control.
+            </p>
+            <h3>Licences</h3>
+            <h4>Easy Markdown Editor</h4>
+            <p>
+                easymde v2.21.0<br />
+                Copyright Jeroen Akkerman<br />
+                <a href="https://github.com/ionaru/easy-markdown-editor">GitHub: EasyMDE</a><br />
+                license: MIT<br />
+            </p>
+            <h3>About the Author</h3>
+            <h4>Martin Ruppersburg</h4>
+            <p>MBA business systems and software developer. <br>
+                Experienced across operations, finance, warehousing, ERP,
+                integrations, training, security and process improvement.</p>
+            <p>Currently working on personal cryptography and cybersecurity solutions whilst seeking employment</p>
+            <p>
+            <p>Follow me on:</p>
+            <div class="mrbr-home-links-container">
+                <nav class="mrbr-ext-links" aria-label="Author links">
+                    <a class="mrbr-ext-link" href="https://medium.com/@mrbr41" target="_blank">
+                        <img src="../images/sites/medium/medium-icon-m.svg" alt="GitHub icon">
+                        <span>Medium/@mrbr41</span>
+                    </a>
+                    <a class="mrbr-ext-link" href="https://github.com/mrbrirup" target="_blank">
+                        <img src="../images/sites/github/github.svg" alt="GitHub icon">
+                        <span>GitHub/@mrbrirup</span>
+                    </a>
+                    <a class="mrbr-ext-link" href="https://x.com/mrbrirup" target="_blank">
+                        <img src="../images/sites/x/x-icon.svg" alt="X icon">
+                        <span>X/@mrbrirup</span></a>
+                </nav>
+            </div>
+            </p>
+
+        </section>
+    </main>
+</body>
+
+</html>
