@@ -96,12 +96,19 @@ h1.mrbr-h1 {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
 }
 
+.mrbr-btn,
 .mrbr-btn:hover {
   transform: translateY(-1px);
 }
 
 .mrbr-btn:active {
   transform: translateY(0);
+}
+
+button.mrbr-button.mrbr-btn.mrbr-btn-ghost {
+  & span.mrbr-button-text {
+    padding-left: 6px;
+  }
 }
 
 .mrbr-btn:disabled {
@@ -139,7 +146,7 @@ h1.mrbr-h1 {
 
 .mrbr-btn-ghost {
   border-color: var(--mrbr-border);
-  background: color-mix(in srgb, var(--mrbr-card) 90%, var(--mrbr-background));
+  background-color: var(--mrbr-active-background-colour);
   color: var(--mrbr-text);
 }
 
@@ -159,6 +166,42 @@ h1.mrbr-h1 {
   border-color: color-mix(in srgb, var(--mrbr-header-text-color) 55%, transparent);
   background: color-mix(in srgb, var(--mrbr-header-text-color) 10%, transparent);
   color: var(--mrbr-header-text-color);
+}
+
+button.mrbr-button.mrbr-btn.mrbr-btn-ghost:has(span.mrbr-button-indicator) {
+  padding-left: 16px;
+}
+
+button.mrbr-button.mrbr-btn.mrbr-btn-ghost:has(span.mrbr-button-indicator):hover {
+  & .mrbr-button-indicator {
+    color: var(--mrbr-colour-2-5);
+    border-color: var(--mrbr-colour-2-5);
+  }
+}
+
+.mrbr-button-indicator {
+
+  --mrbr-button-indicator-size: 18px;
+  --mrbr-button-indicator-radius-size: calc(var(--mrbr-button-indicator-size)/2);
+  --mrbr-mrbr-button-indicator-color-faded: color-mix(in srgb, var(--mrbr-colour-2-5) 25%, transparent);
+
+  position: absolute;
+  width: var(--mrbr-button-indicator-size);
+  height: var(--mrbr-button-indicator-size);
+  top: -1px;
+  left: -1px;
+  background-color: transparent;
+  color: var(--mrbr-mrbr-button-indicator-color-faded);
+  border: 1.5px solid var(--mrbr-mrbr-button-indicator-color-faded);
+  border-radius: var(--mrbr-button-indicator-radius-size) var(--mrbr-button-indicator-radius-size) 0px var(--mrbr-button-indicator-radius-size);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transform: rotate(-19deg);
+  transition: color 140ms ease, border-color 140ms ease;
 }
 
 .mrbr-segmented {
@@ -666,7 +709,42 @@ img.mrbr-block-body-image {
   margin-right: var(--mrbr-toolbar-group-spacing);
 }
 
-section[data-mrbr-tab-content="home"]>iframe,
-section[data-mrbr-tab-content="blog"]>iframe {
+
+section[data-mrbr-tab-content]>iframe {
   height: 100%;
 }
+
+.mrbr-footer-status-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--mrbr-colour-light);
+}
+
+.mrbr-svg-icon {
+  display: inline-block;
+  width: var(--mrbr-icon-width);
+  height: var(--mrbr-icon-height);
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+
+}
+
+.mrbr-svg-icon-info {
+  -webkit-mask-image: var(--mrbr-svg-icon-info);
+  mask-image: var(--mrbr-svg-icon-info);
+}
+
+button[data-mrbr-icon-name] {
+  border: none;
+  color: var(--mrbr-colour-light);
+}
+
+.mrbr-file-info-bar.mrbr-tool-bar-item {
+    transform: translateY(-1px);
+  }

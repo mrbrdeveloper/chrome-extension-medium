@@ -1,0 +1,195 @@
+:root {
+    --mrbr-bg-paper-base: #f5efe2;
+    --mrbr-bg-paper-center: #faf6ec;
+    --mrbr-bg-sage-wash: rgba(125, 150, 118, 0.16);
+    --mrbr-bg-teal-wash: rgba(78, 142, 144, 0.14);
+    --mrbr-bg-ochre-wash: rgba(186, 145, 82, 0.12);
+    --mrbr-bg-motif-opacity: 0.88;
+
+    --mrbr-ink-primary: #2b2722;
+    --mrbr-ink-muted: #5b5349;
+    --mrbr-accent-teal: #2d6f72;
+    --mrbr-border-soft: rgba(110, 92, 68, 0.2);
+
+    --mrbr-motif-min-height: 480px;
+    --mrbr-motif-max-height: 960px;
+    --mrbr-motif-val-height: 720px;
+    --mrbr-home-grid-container-child-width: 90%;
+
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--mrbr-bg-paper-base);
+    color: var(--mrbr-ink-primary);
+    /* font-family: Georgia, "Times New Roman", serif; */
+    line-height: 1.6;
+}
+
+/* Full-bleed non-interactive watercolor canvas */
+.mrbr-ext-watercolor-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 85% 65% at 50% 34%, var(--mrbr-bg-paper-center) 0%, rgba(250, 246, 236, 0) 72%),
+        radial-gradient(ellipse 60% 55% at 10% 15%, var(--mrbr-bg-sage-wash) 0%, transparent 70%),
+        radial-gradient(ellipse 65% 55% at 92% 18%, var(--mrbr-bg-teal-wash) 0%, transparent 72%),
+        radial-gradient(ellipse 70% 50% at 18% 92%, var(--mrbr-bg-ochre-wash) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 88% 88%, var(--mrbr-bg-teal-wash) 0%, transparent 72%),
+        var(--mrbr-bg-paper-base);
+}
+
+/* Cold-press watercolor paper grain overlay */
+.mrbr-ext-watercolor-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.24;
+    mix-blend-mode: multiply;
+}
+
+/* Bottom-anchored story motif: scales cleanly across side panels & full tabs */
+.mrbr-ext-watercolor-motif {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: clamp(var(--mrbr-motif-min-height), var(--mrbr-motif-val-height), var(--mrbr-motif-max-height));
+    opacity: var(--mrbr-bg-motif-opacity);
+    top: 50%;
+    transform: translateY(calc(-50% - clamp(var(--mrbr-motif-min-height), var(--mrbr-motif-val-height), var(--mrbr-motif-max-height)) / 2));
+
+}
+
+
+/* Soft readability veil over the upper/center text zone */
+.mrbr-ext-watercolor-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(250, 246, 236, 0.42) 0%,
+            rgba(250, 246, 236, 0.24) 55%,
+            rgba(245, 239, 226, 0.08) 100%);
+}
+
+.mrbr-ext-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 9rem;
+    font-family: Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    height: 100vh;
+}
+
+.mrbr-ext-card {
+    background: rgba(252, 249, 242, 0.72);
+    backdrop-filter: blur(2px);
+    border: 1px solid var(--mrbr-border-soft);
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgb(19 21 18 / 18%);
+}
+
+.mrbr-ext-card:last-of-type {
+    margin-top: 10px;
+
+    & h2 {
+        margin-top: 0px
+    }
+}
+
+.mrbr-ext-shell h1 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.mrbr-ext-subtitle {
+    margin: 0 0 1.25rem;
+    color: var(--mrbr-ink-muted);
+    font-size: 0.98rem;
+    margin: 0px;
+    width: var(--mrbr-home-grid-container-child-width);
+    transform: translateX(calc((100% - calc(var(--mrbr-home-grid-container-child-width)))/2));
+    text-align: justify;
+}
+
+.mrbr-ext-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.mrbr-ext-link {
+    display: inline-block;
+    padding: 0.42rem 0.8rem;
+    border-radius: 0px;
+    border-bottom: 2px solid rgba(45, 111, 114, 0.28);
+    background: rgba(255, 253, 248, 0.85);
+    color: var(--mrbr-accent-teal);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.mrbr-ext-link:hover {
+    background: rgba(45, 111, 114, 0.08);
+}
+
+section span h1,
+section span ol {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    & li {
+        font-size: 1.20rem;
+    }
+}
+
+
+.mrbr-home-links-container,
+.mrbr-home-grid-container {
+    width: var(--mrbr-home-grid-container-child-width);
+}
+
+.mrbr-home-links-container {
+    padding-left: 10px;
+    padding-right: 10px
+}
+
+.mrbr-home-grid-container {
+    display: grid;
+    /* Defines 2 equal-width columns */
+    grid-template-columns: 1fr 1fr;
+    /* Defines 4 rows, each taking up an equal fraction of the available height */
+    grid-template-rows: repeat(4, 1fr);
+    /* Optional: Adds some spacing between grid items */
+    gap: 10px;
+    /* Optional: Sets a width for demonstration */
+    margin: 20px auto;
+    /* border: 1px solid #ccc; */
+
+    & .mrbr-home-grid-item {
+        display: flex;
+        justify-content: left;
+        font-size: 1.2em;
+    }
+
+    & .mrbr-home-grid-item {
+        border-bottom: 1px solid #ccc;
+    }
+}
